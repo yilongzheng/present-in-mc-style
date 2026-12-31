@@ -1,0 +1,71 @@
+% Branding authority: Merrimack College Visual Identity Guidelines (2025).
+% https://www.merrimack.edu/wp-content/uploads/visual-identity-guidelinespdf.pdf
+% Custom AI-assisted theme for Beamer (https://ctan.org/pkg/beamer);
+% credit Till Tantau, Vedran Miletić, Joseph Wright, samcarter, and contributors.
+% No claim of official institutional endorsement or ownership of Beamer.
+% Merrimack-branded personal Beamer theme. Copy with merrimack-colors.tex.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeMerrimack}[2026/12/30 Merrimack personal presentation theme]
+\RequirePackage{xcolor}
+\InputIfFileExists{merrimack-colors.tex}{}{\PackageError{beamerthemeMerrimack}{merrimack-colors.tex not found}{Copy both theme files into your presentation project.}}
+\mode<presentation>
+\setbeamersize{text margin left=0.78cm,text margin right=0.78cm}
+\setbeamercolor{normal text}{fg=MCInk,bg=MCWhite}
+\setbeamercolor{background canvas}{bg=MCWhite}
+\setbeamercolor{structure}{fg=MCBlue}
+\setbeamercolor{frametitle}{fg=MCBlue,bg=MCWhite}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\bfseries}
+\setbeamercolor{title}{fg=MCWhite,bg=MCBlue}
+\setbeamercolor{subtitle}{fg=MCGold,bg=MCBlue}
+\setbeamercolor{author}{fg=MCWhite,bg=MCBlue}
+\setbeamercolor{date}{fg=MCWhite,bg=MCBlue}
+\setbeamercolor{institute}{fg=MCWhite,bg=MCBlue}
+\setbeamercolor{block title}{bg=MCBlue,fg=MCWhite}
+\setbeamercolor{block body}{bg=MCSurface,fg=MCInk}
+\setbeamercolor{block title alerted}{bg=MCGold,fg=MCBlue}
+\setbeamercolor{block body alerted}{bg=MCHighlight,fg=MCInk}
+\setbeamercolor{alerted text}{fg=MCBlue}
+\setbeamercolor{itemize item}{fg=MCBlue}
+\setbeamercolor{itemize subitem}{fg=MCBlue}
+\setbeamercolor{footline}{fg=MCMutedText,bg=MCWhite}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{
+  \leavevmode\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.25ex,dp=1ex,leftskip=0.78cm,rightskip=0.78cm]{footline}
+  \hfill\usebeamerfont{page number in head/foot}\insertframenumber
+  \end{beamercolorbox}}
+}
+\setbeamertemplate{frametitle}{
+  \vspace{0.3cm}\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par
+  \ifx\insertframesubtitle\empty\else
+    \vspace{0.10cm}{\normalsize\color{MCMutedText}\insertframesubtitle\par}
+  \fi
+  \vspace{0.10cm}
+}
+\setbeamertemplate{title page}{
+  \vfill
+  {\color{MCGold}\rule{1.65cm}{1.4pt}}\par\vspace{0.43cm}
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+  \ifx\insertsubtitle\empty\else\vspace{0.30cm}{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}\fi
+  \vspace{0.40cm}
+  {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+  {\small\usebeamercolor[fg]{institute}\insertinstitute\par}
+  {\small\usebeamercolor[fg]{date}\insertdate\par}
+  \vfill
+}
+\newcommand{\MerrimackTitleFrame}{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=MCBlue}%
+  \setbeamercolor{normal text}{fg=MCWhite,bg=MCBlue}%
+  \frame[plain,noframenumbering]{\titlepage}%
+  \endgroup
+}
+\newcommand{\MerrimackSectionFrame}[1]{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=MCBlue}%
+  \setbeamercolor{normal text}{fg=MCWhite,bg=MCBlue}%
+  \frame[plain]{\vfill{\color{MCGold}\rule{1.65cm}{1.4pt}}\par\vspace{0.42cm}{\huge\bfseries\color{MCWhite}#1\par}\vfill}%
+  \endgroup
+}
+\mode<all>

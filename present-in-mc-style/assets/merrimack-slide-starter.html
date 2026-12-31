@@ -1,0 +1,212 @@
+<!doctype html>
+<!-- Merrimack visual identity: Merrimack College, Visual Identity Guidelines (2025),
+     https://www.merrimack.edu/wp-content/uploads/visual-identity-guidelinespdf.pdf
+     HTML workflow inspiration: Frontend Slides by Zara Zhang, MIT License (upstream),
+     https://github.com/zarazhangrui/frontend-slides
+     Original custom starter: AI-assisted ChatGPT/Codex integration, not an official
+     institutional template or an Apple product. Full provenance is in the kit's
+     references/credits-and-licenses.md; upstream notice:
+     https://github.com/zarazhangrui/frontend-slides/blob/main/LICENSE -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Merrimack presentation starter</title>
+<style>
+/* Original functional MC starter. Replace example text and slides before delivery.
+   Official digital HEX; remaining shades are derived. This is not an official institutional template. */
+:root{
+  --mc-blue:#003767;--mc-gold:#FFDD00;--mc-gray:#82868A;
+  --mc-white:#FFFFFF;--mc-ink:#192B3A;--mc-muted-text:#4D5155;
+  --mc-surface:#F0F3F6;--mc-highlight:#FFF9D9;--mc-border:#D7DADD;
+  --mc-sans:Gotham,Montserrat,Inter,Aptos,"Liberation Sans",Arial,sans-serif;
+  --mc-serif:"Adobe Caslon","Libre Caslon Text",Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#0B2033;color:var(--mc-white);font-family:var(--mc-sans);
+  min-height:100dvh;display:flex;flex-direction:column}
+.viewport{height:calc(100dvh - 58px);min-height:120px;width:100%;display:grid;place-items:center;overflow:hidden}
+.stage-wrap{position:relative;width:100%;height:100%;overflow:hidden}
+.stage{position:absolute;inset:0 auto auto 0;width:1920px;height:1080px;transform-origin:top left}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:var(--mc-white);
+  color:var(--mc-ink);padding:118px 126px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto}
+.slide.cover,.slide.section{background:var(--mc-blue);color:var(--mc-white)}
+.slide h1{font-size:112px;line-height:1.06;letter-spacing:-.038em;margin:0;max-width:1550px;font-weight:700;text-wrap:balance}
+.slide h2{font-size:74px;line-height:1.1;letter-spacing:-.027em;color:var(--mc-blue);margin:0 0 40px;font-weight:700;max-width:1660px}
+.slide.cover h1,.slide.section h1{color:var(--mc-white)}
+.slide h3{font-size:48px;line-height:1.13;color:var(--mc-blue);margin:0 0 20px}
+.slide p,.slide li{font-size:42px;line-height:1.36;margin:0 0 18px}
+.slide .muted{color:var(--mc-muted-text)}.cover .muted,.section .muted{color:var(--mc-white)}
+.slide .accent{color:var(--mc-blue)}.cover .accent,.section .accent{color:var(--mc-gold)}
+.rule{width:120px;height:8px;background:var(--mc-gold);flex:none;margin:0 0 54px}
+.cover,.section{justify-content:center}
+.cover .identity{font-size:29px;line-height:1.35;font-weight:650;margin-bottom:80px}
+.cover .subtitle{color:var(--mc-gold);font-size:47px;font-weight:650;line-height:1.25;margin:42px 0 15px}
+.cover .byline{font-size:32px;line-height:1.35}
+.content .deck-body{flex:1;min-height:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:92px;align-items:start;flex:1;min-height:0}
+.exhibit{background:var(--mc-surface);padding:56px;min-height:380px}
+.exhibit strong{display:block;font-size:116px;line-height:1;color:var(--mc-blue);margin:0 0 26px}
+.exhibit p{font-size:38px}
+.callout{background:var(--mc-highlight);border-left:9px solid var(--mc-gold);padding:30px 38px;color:var(--mc-blue)}
+.callout p:last-child{margin-bottom:0}
+.slide .source{font-size:23px;color:var(--mc-muted-text);line-height:1.25;margin:36px 0 0}
+.cover .source,.section .source{color:var(--mc-white)}
+/* Variant hooks; change body class to suit the chosen design. Do not force a
+   single geometry on every slide. Supply actual content, layouts and visuals. */
+.style-keynote .slide h1{font-size:130px}
+.style-keynote .slide h2{font-size:83px}
+.style-keynote .slide .rule{width:84px}
+.style-keynote .section h1{max-width:1450px}
+.style-editorial .slide .editorial-serif{font-family:var(--mc-serif);font-weight:500}
+.style-analytics .slide h2{font-size:65px}
+.style-analytics .slide .exhibit{background:var(--mc-surface)}
+.controls{height:58px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 10px;
+  background:var(--mc-blue);color:var(--mc-white);flex:0 0 auto}
+.controls button{border:1px solid rgba(255,255,255,.45);background:var(--mc-blue);color:var(--mc-white);
+  font:600 14px/1 var(--mc-sans);padding:9px 12px;border-radius:5px;cursor:pointer}
+.controls button:focus-visible{outline:3px solid var(--mc-gold);outline-offset:2px}
+.controls button:disabled{opacity:.45;cursor:default}
+.controls button.active,.controls button.accent{background:var(--mc-gold);color:var(--mc-blue);border-color:var(--mc-gold)}
+.controls .status{font-size:13px;white-space:nowrap;min-width:62px;text-align:center}
+.controls .save{display:none}.controls.editing .save{display:inline-block}
+[data-editable][contenteditable="true"]{outline:3px dashed var(--mc-gold);outline-offset:5px;cursor:text}
+@media(max-width:520px){.controls{gap:5px;padding-inline:5px}.controls button{font-size:12px;padding:9px}.controls .status{font-size:11px;min-width:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@page{size:20in 11.25in;margin:0}
+@media print{
+  body{display:block;background:white;min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .viewport,.stage-wrap{display:block!important;position:static!important;width:1920px!important;height:auto!important;overflow:visible!important}
+  .stage{position:static!important;transform:none!important;width:1920px!important;height:auto!important}
+  .slide{position:relative!important;display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+    break-after:page;page-break-after:always;width:1920px!important;height:1080px!important}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .controls{display:none!important}[contenteditable="true"]{outline:none!important}
+}
+</style>
+</head>
+<body class="style-academic">
+<main class="viewport" aria-label="Presentation">
+  <div class="stage-wrap">
+    <div class="stage">
+      <!-- Replace these demonstration slides with the actual deck. -->
+      <section class="slide cover active" aria-label="Title slide">
+        <div class="identity" data-editable>Merrimack College<br>Girard School of Business</div>
+        <div class="rule" aria-hidden="true"></div>
+        <h1 data-editable>Presentation title</h1>
+        <p class="subtitle" data-editable>Course or presentation subtitle</p>
+        <p class="byline" data-editable>Presenter name</p>
+      </section>
+      <section class="slide content" aria-label="Comparison slide">
+        <h2 data-editable>Compare the evidence</h2>
+        <div class="split">
+          <div class="exhibit">
+            <h3 data-editable>First observation</h3>
+            <p data-editable>Place the first result, chart, or illustration here. State the unit, period, and context.</p>
+          </div>
+          <div>
+            <h3 data-editable>Interpretation</h3>
+            <p data-editable>Explain the meaningful comparison or implication, using evidence supported by the source.</p>
+            <div class="callout"><p data-editable>Important qualification or next step.</p></div>
+          </div>
+        </div>
+        <p class="source" data-editable>Source: replace with the actual source for the slide.</p>
+      </section>
+      <section class="slide section" aria-label="Section slide">
+        <div class="rule" aria-hidden="true"></div>
+        <h1 data-editable>Next section</h1>
+      </section>
+    </div>
+  </div>
+</main>
+<nav class="controls" aria-label="Slide navigation">
+  <button type="button" id="prev" aria-label="Previous slide">Previous</button>
+  <span id="status" class="status" role="status" aria-live="polite"></span>
+  <button type="button" id="next" aria-label="Next slide">Next</button>
+  <button type="button" id="edit" aria-pressed="false">Edit text</button>
+  <button type="button" id="save" class="save accent">Save HTML</button>
+</nav>
+<script>
+(() => {
+  "use strict";
+  const viewport = document.querySelector(".viewport");
+  const wrap = document.querySelector(".stage-wrap");
+  const stage = document.querySelector(".stage");
+  const slides = [...stage.querySelectorAll(".slide")];
+  const controls = document.querySelector(".controls");
+  const prev = document.querySelector("#prev"), next = document.querySelector("#next");
+  const status = document.querySelector("#status"), edit = document.querySelector("#edit"), save = document.querySelector("#save");
+  let index = Math.max(0, slides.findIndex(s => s.classList.contains("active")));
+  let editing = false, touchX = null;
+  function resize(){
+    const scale = Math.min(viewport.clientWidth / 1920, viewport.clientHeight / 1080);
+    wrap.style.width = (1920*scale)+"px";
+    wrap.style.height = (1080*scale)+"px";
+    stage.style.transform = "scale("+scale+")";
+  }
+  function setEditing(enabled){
+    editing = enabled;
+    controls.classList.toggle("editing", enabled);
+    edit.classList.toggle("active", enabled);
+    edit.setAttribute("aria-pressed", String(enabled));
+    edit.textContent = enabled ? "Finish editing" : "Edit text";
+    stage.querySelectorAll("[data-editable]").forEach(el => {
+      if(enabled && el.closest(".slide") === slides[index]) el.setAttribute("contenteditable","true");
+      else el.removeAttribute("contenteditable");
+    });
+  }
+  function go(i){
+    index = Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,n) => {
+      s.classList.toggle("active",n===index);
+      s.setAttribute("aria-hidden",String(n!==index));
+      if(n!==index) s.setAttribute("inert",""); else s.removeAttribute("inert");
+    });
+    prev.disabled = index===0; next.disabled = index===slides.length-1;
+    status.textContent = (index+1)+" / "+slides.length;
+    setEditing(editing);
+  }
+  function saveHtml(){
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll("[contenteditable]").forEach(el=>el.removeAttribute("contenteditable"));
+    clone.querySelectorAll(".slide").forEach((s,n)=>{
+      s.classList.toggle("active",n===0);s.removeAttribute("aria-hidden");s.removeAttribute("inert");
+    });
+    clone.querySelector(".controls").classList.remove("editing");
+    const cloneEdit=clone.querySelector("#edit");cloneEdit.textContent="Edit text";
+    cloneEdit.setAttribute("aria-pressed","false");cloneEdit.classList.remove("active");
+    const blob=new Blob(["<!doctype html>\n"+clone.outerHTML],{type:"text/html;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=(document.title.trim().replace(/[^A-Za-z0-9_-]+/g,"-")||"presentation")+"-edited.html";
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  prev.addEventListener("click",()=>go(index-1));
+  next.addEventListener("click",()=>go(index+1));
+  edit.addEventListener("click",()=>setEditing(!editing));
+  save.addEventListener("click",saveHtml);
+  document.addEventListener("keydown",e=>{
+    const typing=e.target.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName);
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"&&editing){e.preventDefault();saveHtml();return;}
+    if(typing||e.target.closest("button")&&e.key===" ")return;
+    if(e.key.toLowerCase()==="e"&&!e.ctrlKey&&!e.metaKey){setEditing(!editing);return;}
+    if(["ArrowRight","ArrowDown","PageDown"," "].includes(e.key)){e.preventDefault();go(index+1);}
+    else if(["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){e.preventDefault();go(index-1);}
+    else if(e.key==="Home"){e.preventDefault();go(0);}
+    else if(e.key==="End"){e.preventDefault();go(slides.length-1);}
+  });
+  viewport.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX;},{passive:true});
+  viewport.addEventListener("touchend",e=>{
+    if(touchX===null||editing)return;
+    const delta=e.changedTouches[0].clientX-touchX;touchX=null;
+    if(Math.abs(delta)>45)go(index+(delta<0?1:-1));
+  },{passive:true});
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(viewport);
+  else window.addEventListener("resize",resize);
+  resize();go(index);
+})();
+</script>
+</body>
+</html>

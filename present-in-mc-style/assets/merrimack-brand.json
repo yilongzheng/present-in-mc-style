@@ -1,0 +1,155 @@
+{
+  "source": {
+    "title": "Merrimack College Visual Identity Guidelines",
+    "updated": "2025",
+    "url": "https://www.merrimack.edu/wp-content/uploads/visual-identity-guidelinespdf.pdf",
+    "toolkit": "https://www.merrimack.edu/toolkit",
+    "contact": "brand@merrimack.edu"
+  },
+  "official": {
+    "blue": {
+      "hex": "#003767",
+      "rgb_from_hex": [
+        0,
+        55,
+        103
+      ],
+      "published_rgb": [
+        0,
+        55,
+        104
+      ],
+      "cmyk": [
+        100,
+        55,
+        0,
+        55
+      ],
+      "pantone_uncoated": "295",
+      "pantone_coated": "2955"
+    },
+    "gold": {
+      "hex": "#FFDD00",
+      "rgb_from_hex": [
+        255,
+        221,
+        0
+      ],
+      "published_rgb": [
+        255,
+        222,
+        0
+      ],
+      "cmyk": [
+        0,
+        10,
+        100,
+        0
+      ],
+      "pantone_uncoated": "Yellow 012",
+      "pantone_coated": "Yellow 012"
+    },
+    "gray": {
+      "hex": "#82868A",
+      "rgb_from_hex": [
+        130,
+        134,
+        138
+      ],
+      "published_rgb": [
+        140,
+        138,
+        136
+      ],
+      "cmyk": [
+        2,
+        0,
+        0,
+        57
+      ],
+      "pantone_uncoated": "2332",
+      "pantone_coated": "2332"
+    }
+  },
+  "derived_not_official": {
+    "white": "#FFFFFF",
+    "ink": "#192B3A",
+    "muted_text": "#4D5155",
+    "light_blue_surface": "#F0F3F6",
+    "light_gold_surface": "#FFF9D9",
+    "light_border": "#D7DADD"
+  },
+  "typography": {
+    "official_primary": [
+      "Gotham",
+      "Gotham Narrow",
+      "Gotham Condensed"
+    ],
+    "official_complementary": "Adobe Caslon",
+    "suggested_fallback_sans": [
+      "Montserrat",
+      "Inter",
+      "Aptos",
+      "Liberation Sans"
+    ],
+    "suggested_fallback_serif": [
+      "Libre Caslon Text",
+      "Georgia"
+    ]
+  },
+  "presentation_design_defaults": {
+    "aspect_ratio": "16:9",
+    "html_stage_px": [
+      1920,
+      1080
+    ],
+    "widescreen_reference_inches": [
+      13.333,
+      7.5
+    ],
+    "relative_safe_margins": {
+      "horizontal": 0.06,
+      "vertical": 0.07
+    },
+    "powerpoint_initial_type_pt": {
+      "hero": [
+        48,
+        72
+      ],
+      "heading": [
+        32,
+        44
+      ],
+      "body": [
+        20,
+        28
+      ],
+      "reading_first_body": [
+        17,
+        22
+      ]
+    },
+    "directions": [
+      "MC Academic",
+      "MC Minimalist Keynote",
+      "MC Editorial/Frontend",
+      "MC Analytics",
+      "Brand overlay only"
+    ],
+    "course_cover_policy": "Use the requested or clearly established course code, course title, and instructor name; leave unspecified personal details out. Not an authorship credit."
+  },
+  "provenance": {
+    "brand_authority": "Merrimack College",
+    "frontend_workflow_inspiration": {
+      "project": "Frontend Slides",
+      "creator": "Zara Zhang",
+      "repository": "https://github.com/zarazhangrui/frontend-slides",
+      "license": "MIT (upstream only)",
+      "notice": "https://github.com/zarazhangrui/frontend-slides/blob/main/LICENSE"
+    },
+    "minimalist_art_direction": "Independent, AI-assisted Keynote-inspired design; no Apple endorsement.",
+    "beamer_dependency": "https://ctan.org/pkg/beamer",
+    "integration": "AI-assisted custom Merrimack presentation toolkit using ChatGPT/Codex.",
+    "credits_reference": "../references/credits-and-licenses.md"
+  }
+}

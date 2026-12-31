@@ -1,0 +1,25 @@
+/* Attribution: Merrimack College, Visual Identity Guidelines (2025),
+   https://www.merrimack.edu/wp-content/uploads/visual-identity-guidelinespdf.pdf
+   Custom AI-assisted token implementation; source credits and license scope
+   are documented in the kit's references/credits-and-licenses.md. */
+/* Merrimack College, official 2025 HEX values. Supporting shades are derived. */
+:root {
+  --mc-blue: #003767;
+  --mc-gold: #FFDD00;
+  --mc-gray: #82868A;
+  /* Derived implementation colors, not additional official colors. */
+  --mc-white: #FFFFFF;
+  --mc-ink: #192B3A;
+  --mc-muted-text: #4D5155;
+  --mc-surface: #F0F3F6;
+  --mc-highlight: #FFF9D9;
+  --mc-border: #D7DADD;
+  --mc-primary-bg: var(--mc-blue);
+  --mc-primary-fg: var(--mc-white);
+  --mc-highlight-bg: var(--mc-gold);
+  --mc-highlight-fg: var(--mc-blue);
+  --mc-link: var(--mc-blue);
+  --mc-sans: Gotham, "Gotham Narrow", Montserrat, Inter, Aptos, "Liberation Sans", Arial, sans-serif;
+  --mc-serif: "Adobe Caslon", "Libre Caslon Text", Georgia, serif;
+}
+/* Integrate the variables into an existing layout; do not apply broad resets. */
